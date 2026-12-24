@@ -25,7 +25,7 @@ body {
   font: 400 1.0625rem/1.55 var(--lopend);
 }
 a { color: inherit; }
-button, textarea { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 { font-family: var(--kop); line-height: 1.08; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--blauw-licht); outline-offset: 3px; }
@@ -151,12 +151,6 @@ main { max-width: 76rem; margin: 0 auto; padding: clamp(1rem, 4vh, 3rem) clamp(1
 .optie.fout small { color: var(--oranje); }
 .optie.rust { opacity: .7; }
 
-textarea { width: 100%; min-height: 9rem; margin: 1.5rem 0 1rem; padding: 1rem; background: var(--vlak); border: 1.5px solid var(--lijn); border-radius: .75rem; resize: vertical; line-height: 1.5; }
-textarea::placeholder { color: var(--zacht); }
-.model { background: var(--vlak); border-radius: .75rem; padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
-.model h2 { font-size: 1.125rem; margin-bottom: .6rem; }
-.model ul { padding-left: 1.1rem; display: grid; gap: .4rem; }
-
 .uitleg { border-radius: .9rem; padding: 1.3rem 1.4rem 1.4rem; background: var(--vlak); animation: in .4s var(--uit) both; }
 .uitleg h2 { font-size: 1.375rem; margin-bottom: .5rem; }
 .uitleg.juist h2 { color: var(--groen); }
@@ -182,7 +176,7 @@ textarea::placeholder { color: var(--zacht); }
   .optie span:nth-child(2) { flex: 1 1 60%; }
   .optie small { flex-basis: 100%; padding-left: 2.8rem; }
   .optie small:empty { display: none; }
-  .uitleg .knop, .intro .knoppen .knop, .zelf .knop { width: 100%; }
+  .uitleg .knop, .intro .knoppen .knop { width: 100%; }
   .feiten { grid-template-columns: 1fr; gap: .1rem; }
   .feiten dd + dt { margin-top: .8rem; }
 }

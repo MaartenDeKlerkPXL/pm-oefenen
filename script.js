@@ -19,6 +19,26 @@ DAGEN.forEach(d => d.vragen.forEach(v => { VRAAG[v.id] = Object.assign({ dag: d.
 let staat = laad();
 staat.fouten = staat.fouten.filter(id => VRAAG[id]);
 
+/* de open vragen zijn vervangen: wat al gedaan was, blijft gedaan */
+const AANTAL_V1 = { 1: 25, 2: 26, 3: 22, 4: 28, 5: 24, 6: 35, 7: 27 };
+DAGEN.slice(0, 7).forEach(d => {
+  const st = staat.dagen[d.nr];
+  if (!st || st.totaal) return;
+  const ids = Object.keys(st.res);
+  const weg = ids.filter(id => !VRAAG[id]);
+  const af = st.klaar && ids.length >= AANTAL_V1[d.nr];
+  weg.forEach(id => delete st.res[id]);
+  if (af) {
+    st.i = d.vragen.length;
+    st.score = Object.values(st.res).filter(Boolean).length;
+    st.totaal = Object.keys(st.res).length;
+  } else {
+    if (weg.length) st.i = d.vragen.reduce((n, v, i) => v.id in st.res ? i + 1 : n, 0);
+    if (st.klaar) st.totaal = AANTAL_V1[d.nr];
+  }
+});
+bewaar();
+
 const app = document.getElementById('app');
 const teller = document.getElementById('teller');
 let toetsen = null;      // antwoordknoppen die op cijfertoetsen reageren
@@ -101,7 +121,7 @@ function tegel(d, i, volgende) {
     else status = 'Nog te doen';
   } else if (st.klaar) {
     klasse = 'klaar'; vul = 100;
-    status = `${VINK}Gedaan, ${st.score} van ${d.vragen.length} juist`;
+    status = `${VINK}Gedaan, ${st.score} van ${st.totaal} juist`;
   } else if (st.i > 0) {
     klasse = 'bezig'; vul = st.i / d.vragen.length * 100;
     status = `Bezig, ${st.i} van ${d.vragen.length}`;
@@ -122,7 +142,7 @@ function dagIntro(d) {
   const bezig = st.i > 0 && st.i < n;
   toon(`<section class="smal intro">
     <div><h1>Dag ${d.nr}: ${d.titel}</h1>
-      <p>${st.klaar && !bezig ? `Deze dag is gedaan. Je had ${st.score} van de ${n} vragen juist.` : 'Studeer eerst de pagina’s en oefen daarna met de vragen.'}</p></div>
+      <p>${st.klaar && !bezig ? `Deze dag is gedaan. Je had ${st.score} van de ${st.totaal} vragen juist.` : 'Studeer eerst de pagina’s en oefen daarna met de vragen.'}</p></div>
     <dl class="feiten">
       <dt>Hoofdstuk</dt><dd>${d.hoofdstuk}</dd>
       <dt>Pagina’s</dt><dd>${d.paginas}</dd>
@@ -134,7 +154,7 @@ function dagIntro(d) {
       <a class="knop stil" href="#">Overzicht</a>
     </div></section>`);
   document.getElementById('start').addEventListener('click', () => {
-    if (!bezig) staat.dagen[d.nr] = { i: 0, res: {}, klaar: st.klaar, score: st.score };
+    if (!bezig) staat.dagen[d.nr] = { i: 0, res: {}, klaar: st.klaar, score: st.score, totaal: st.totaal };
     bewaar(); dagVraag(d);
   });
 }
@@ -149,7 +169,7 @@ function dagVraag(d) {
     klaar(goed, v) {
       st.res[v.id] = goed; st.i++;
       if (!goed) naarAcht(v.id);
-      if (st.i >= n) { st.klaar = true; st.score = Object.values(st.res).filter(Boolean).length; }
+      if (st.i >= n) { st.klaar = true; st.score = Object.values(st.res).filter(Boolean).length; st.totaal = Object.keys(st.res).length; }
       bewaar();
       return st.i / n;
     },
@@ -164,7 +184,7 @@ function dagEinde(d) {
   const volgende = DAGEN.find(x => !isKlaar(x.nr));
   toon(`<section class="smal intro">
     <div><h1>Dag ${d.nr} is gedaan</h1>
-      <p>${st.score} van de ${d.vragen.length} juist. ${fout.length ? (fout.length === 1 ? '1 vraag staat' : fout.length + ' vragen staan') + ' klaar op dag 8.' : 'Geen enkele fout.'}</p></div>
+      <p>${st.score} van de ${st.totaal} juist. ${fout.length ? (fout.length === 1 ? '1 vraag staat' : fout.length + ' vragen staan') + ' klaar op dag 8.' : 'Geen enkele fout.'}</p></div>
     ${foutenLijst(fout)}
     <div class="knoppen">
       <a class="knop" href="#">Naar het overzicht</a>
@@ -179,8 +199,7 @@ function foutenLijst(lijst) {
 function kortAntwoord(v) {
   if (v.t === 'mc') return v.a[0];
   if (v.t === 'multi') return v.goed.join(' / ');
-  if (v.t === 'order') return v.a.join(' / ');
-  return 'Open vraag, lees het modelantwoord opnieuw op dag 8';
+  return v.a.join(' / ');
 }
 function naarAcht(id) {
   if (!staat.fouten.includes(id)) staat.fouten.push(id);
@@ -287,8 +306,7 @@ function examenEinde() {
 const TIP = {
   mc: 'Kies één antwoord.',
   multi: 'Kies alle juiste antwoorden.',
-  order: 'Tik of klik ze aan in de juiste volgorde.',
-  open: 'Beantwoord eerst zelf, in je hoofd of hieronder.'
+  order: 'Tik of klik ze aan in de juiste volgorde.'
 };
 
 function stelVraag(v, ctx) {
@@ -299,7 +317,7 @@ function stelVraag(v, ctx) {
     <h1>${esc(v.q)}</h1><p class="tip">${TIP[v.t]}</p>
     <div id="antwoord"></div><div id="uitleg" aria-live="polite"></div></section>`);
   const vak = document.getElementById('antwoord');
-  ({ mc, multi, order, open })[v.t](v, vak, goed => {
+  ({ mc, multi, order })[v.t](v, vak, goed => {
     toetsen = null;
     const deel = ctx.klaar(goed, v);
     app.querySelector('.spoor i').style.width = deel * 100 + '%';
@@ -411,29 +429,9 @@ function order(v, vak, klaar) {
   });
 }
 
-function open(v, vak, klaar) {
-  vak.innerHTML = `<textarea aria-label="Jouw antwoord" placeholder="Typ hier je antwoord (mag, moet niet)"></textarea>
-    <button class="knop" type="button">Toon het modelantwoord</button>`;
-  const knop = vak.querySelector('.knop');
-  knop.addEventListener('click', () => {
-    knop.outerHTML = `<div class="model"><h2>Modelantwoord</h2><ul>${v.a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="knoppen zelf"><button class="knop" type="button" data-g="1">Ik had dit goed</button>
-      <button class="knop stil" type="button" data-g="">Nog niet</button></div>`;
-    const zelf = vak.querySelector('.zelf');
-    zelf.querySelector('.knop').focus({ preventScroll: true });
-    zelf.scrollIntoView({ block: 'nearest' });
-    zelf.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      vak.querySelector('textarea').readOnly = true;
-      zelf.remove(); klaar(!!b.dataset.g);
-    });
-  });
-}
-
 /* ---------- cijfertoetsen 1-9 kiezen een antwoord ---------- */
 document.addEventListener('keydown', e => {
-  if (!toetsen || e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'TEXTAREA') return;
+  if (!toetsen || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = toetsen[Number(e.key) - 1];
   if (k && !k.disabled) { e.preventDefault(); k.click(); }
 });

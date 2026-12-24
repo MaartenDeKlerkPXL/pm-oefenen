@@ -2,7 +2,6 @@
    t: 'mc'    = één juist antwoord (het eerste in de lijst a is juist, de site schudt ze door elkaar)
       'multi' = meerdere juiste antwoorden (goed + fout)
       'order' = in de juiste volgorde zetten (a staat in de juiste volgorde)
-      'open'  = zelf beantwoorden en daarna vergelijken met het modelantwoord
    p: pagina in PM_2DVO_H1-H14_examenselectie.pdf
    u: uitleg */
 
@@ -44,9 +43,6 @@ const DAGEN = [
         goed: ['De link tussen de projecten en de strategie bewaken', 'Afhankelijkheden tussen projecten bewaken', 'Rapporteren aan het management'],
         fout: ['De testscenario’s uitvoeren', 'De technische specificatie schrijven'],
         u: 'De programmamanager kijkt over de projecten heen: strategie, prioriteiten, consistentie, afhankelijkheden, methodologie en rapportering. Testen en specificaties horen bij de tester en de developer.' },
-      { id: 'd1-11', t: 'open', p: '6–8', q: 'Leg het verschil uit tussen projectmatig werken en operations. Geef van elk een voorbeeld uit digitale vormgeving.',
-        a: ['Een project is uniek, heeft een specifiek eindresultaat en een start- en einddatum.', 'Operations is dagelijks werk dat blijft terugkomen.', 'Voorbeeld project: een nieuwe branding voor een startup.', 'Voorbeeld operations: banners op socials aanpassen of templates actueel houden.'],
-        u: 'Noem zeker de 3 kenmerken. Daaraan toets je of iets een project is.' },
       { id: 'd1-12', t: 'mc', p: '19–20', q: 'Wat leg je vast in de project scope?',
         a: ['Wat je wel doet en wat je niet doet', 'Wie welke taak doet en wanneer', 'Hoeveel het project mag kosten', 'Welke risico’s het project loopt'],
         u: 'Een duidelijke en volledige scope zegt wat je gaat doen en ook wat niet. Bij het GDPR-voorbeeld staat er bijvoorbeeld expliciet bij welke activiteiten niet in scope zijn.' },
@@ -85,10 +81,7 @@ const DAGEN = [
         u: 'Pas je één zijde van de driehoek aan, dan bewegen de andere mee. Je kunt er maximaal 2 van de 3 maximaliseren, ten koste van de derde.' },
       { id: 'd1-24', t: 'multi', p: '38', q: 'Welke 3 constraints komen erbij als je van 3 naar 6 gaat?',
         goed: ['Kwaliteit', 'Risico', 'Resources'], fout: ['Planning', 'Klanttevredenheid'],
-        u: 'Naast tijd, kost en scope volg je ook kwaliteit, risico en resources op. Planning hoort al bij tijd.' },
-      { id: 'd1-25', t: 'open', p: '37–41', q: 'De sponsor geeft plots minder geld voor de ontwikkeling van een app. Wat betekent dat voor de andere constraints?',
-        a: ['Scope: je moet functionaliteiten schrappen of uitstellen.', 'Tijd: met minder mensen duurt het langer.', 'Kwaliteit: blijft alles hetzelfde, dan komt de kwaliteit onder druk.', 'Risico: er is minder buffer, dus de kans op problemen stijgt.', 'Bespreek met de opdrachtgever wat het belangrijkst is.'],
-        u: 'Dit is een redenering op basis van de duivelsdriehoek. Het gaat erom dat je de gevolgen op de andere constraints benoemt.' }
+        u: 'Naast tijd, kost en scope volg je ook kwaliteit, risico en resources op. Planning hoort al bij tijd.' }
     ]
   },
   {
@@ -170,12 +163,12 @@ const DAGEN = [
         goed: ['Plannen', 'Risicomanagement', 'Conflictmanagement', 'Kennis van financiën'],
         fout: ['Programmeren', 'Grafisch ontwerpen'],
         u: 'Plannen, financiën, time management, risicomanagement, people management, conflictmanagement, communicatie en stressmanagement. Zelf programmeren of ontwerpen hoort er niet bij.' },
-      { id: 'd2-25', t: 'open', p: '49', q: 'Een cultuurcentrum krijgt een mooie nieuwe website. Oudere bezoekers vinden hun weg niet, schermlezers werken niet goed en medewerkers kunnen zelf geen evenementen aanpassen. Welke rollen zijn te laat betrokken en wat is het risico?',
-        a: ['Eindgebruikers: oudere bezoekers en mensen met een schermlezer hadden vroeg moeten testen.', 'Sleutelgebruikers of proceseigenaar: de medewerkers die evenementen beheren.', 'Tester of testmanager: toegankelijkheid had in het testplan moeten staan.', 'Risico: dure aanpassingen achteraf, weerstand, en een site die technisch werkt maar niet bruikbaar is.'],
-        u: 'Dit is een mogelijk antwoord, geen officiële oplossing. Zeg telkens welke rol, wat die had kunnen voorkomen en wat het risico is.' },
-      { id: 'd2-26', t: 'open', p: '50', q: 'Een campagne voor een app over mentaal welzijn wekt de indruk dat de app psychologische hulp kan vervangen. Alles is al gedrukt. Welke rol ontbrak en waarom?',
-        a: ['Een inhoudelijke expert of proceseigenaar, bv. iemand met kennis van mentaal welzijn.', 'De eindgebruikers: jongeren hadden de slogans vooraf kunnen beoordelen.', 'De sponsor of stuurgroep had de campagne mee moeten goedkeuren, niet alleen marketing.', 'Risico: extra kosten, vertraging, imagoschade en een verkeerde boodschap voor kwetsbare jongeren.'],
-        u: 'Dit is een mogelijk antwoord, geen officiële oplossing. De kern: de juiste persoon op het juiste moment betrekken.' }
+      { id: 'd2-25b', t: 'multi', p: '49', q: 'Op de nieuwe website van een cultuurcentrum vinden oudere bezoekers hun weg niet, werken schermlezers slecht en kunnen medewerkers zelf geen evenementen aanpassen. Welke rollen zijn te laat betrokken?',
+        goed: ['Eindgebruikers', 'Sleutelgebruikers of proceseigenaar', 'Tester of testmanager'], fout: ['Scrum master', 'PMO'],
+        u: 'Oudere bezoekers en mensen met een schermlezer zijn eindgebruikers. De medewerkers kennen het proces van de evenementen. Een tester had de toegankelijkheid vooraf gecontroleerd. Het risico: dure aanpassingen achteraf en weerstand.' },
+      { id: 'd2-26b', t: 'mc', p: '50', q: 'Een campagne wekt de indruk dat een app psychologische hulp kan vervangen. Alles is al gedrukt. Wie had je vroeger moeten betrekken?',
+        a: ['Een expert in mentaal welzijn', 'Een data architect', 'Een transitiemanager', 'Een scrum master'],
+        u: 'Een inhoudelijke expert had de verkeerde boodschap opgemerkt vóór het drukken. Nu krijg je extra kosten, vertraging en imagoschade. De kern: de juiste persoon op het juiste moment betrekken.' }
     ]
   },
   {
@@ -244,12 +237,12 @@ const DAGEN = [
       { id: 'd3-20', t: 'mc', p: '89', q: 'Wat beschrijf je met scenario’s?',
         a: ['Hoe de gebruiker zijn doelen bereikt in verschillende flows', 'Hoe het team omgaat met conflicten in elke projectfase', 'Hoe de kosten van het project over de tijd verdeeld zijn', 'Hoe de leverancier de prijs voor de oplossing berekent'],
         u: 'Als je weet hoe de user de app gebruikt, kom je tot de juiste UI. Denk ook aan alternatieve flows, bv. als er iets misgaat.' },
-      { id: 'd3-21', t: 'open', p: '91–93', q: 'Creatieve studio Visionary Creatives werkt nu met Trello, Google Docs en Slack. Dat is inefficiënt. Ze willen één systeem voor taken, concepten delen en live feedback. Wat is het product, voor welke processen dient het en geef 3 requirements.',
-        a: ['Product: een nieuw projectmanagementsysteem voor het creatieve team.', 'Processen: taken en deadlines beheren, concepten delen, feedback geven en samenwerken aan ontwerpen.', 'Requirement: ontwerpen uit Figma of Adobe XD integreren.', 'Requirement: een Collaboration Mode met live feedback en notities.', 'Requirement: een gebruiksvriendelijke en visueel duidelijke interface.'],
-        u: 'Het product is het systeem, de processen zijn de manieren van werken die ermee veranderen.' },
-      { id: 'd3-22', t: 'open', p: '86, 94', q: 'Een fitnessstudio zegt: “We willen iets digitaals zodat onze klanten meer betrokken geraken.” Noem minstens 4 goede doorvraagvragen.',
-        a: ['Waarom wil je dit nu? Welk probleem merk je?', 'Wat bedoel je met betrokken? Hoe zou je dat meten?', 'Wie zijn je klanten en hoe gedragen ze zich?', 'Hoe verloopt een reservering vandaag, stap voor stap?', 'Wie doet wat in dat proces?', 'Wat zou er na het project anders moeten zijn?'],
-        u: 'Stel open vragen, vraag naar het waarom en naar het huidige proces. Zo kom je tot een swimlane van het reserveringsproces.' }
+      { id: 'd3-21b', t: 'multi', p: '91–93', q: 'Studio Visionary Creatives wil één systeem in plaats van Trello, Google Docs en Slack. Welke zijn requirements voor dat systeem?',
+        goed: ['Ontwerpen uit Figma of Adobe XD integreren', 'Een Collaboration Mode met live feedback', 'Een gebruiksvriendelijke interface'], fout: ['Het team opnieuw samenstellen', 'De kickoff meeting vastleggen'],
+        u: 'Het product is het nieuwe projectmanagementsysteem. Requirements zeggen wat dat systeem moet kunnen. De processen zijn taken beheren, concepten delen en feedback geven.' },
+      { id: 'd3-22b', t: 'multi', p: '86, 94', q: 'Een fitnessstudio wil “iets digitaals zodat klanten meer betrokken geraken”. Welke zijn goede doorvraagvragen?',
+        goed: ['Waarom wil je dit nu?', 'Wat bedoel je precies met betrokken?', 'Hoe verloopt een reservering vandaag?'], fout: ['Welke kleur moet de knop krijgen?', 'Zullen we gewoon een app bouwen?'],
+        u: 'Vraag naar het waarom, naar de betekenis en naar het huidige proces. Met een kleur of een app zit je al bij de oplossing, terwijl je de behoefte nog niet kent.' }
     ]
   },
   {
@@ -308,9 +301,9 @@ const DAGEN = [
       { id: 'd4-17', t: 'mc', p: '111, 124', q: 'Wat is een change request?',
         a: ['Een vraag tot wijziging buiten de oorspronkelijke scope', 'Een vraag om de projectmanager te vervangen', 'Een lijst met fouten die uit de testfase komen', 'Een voorstel van een leverancier met een prijs'],
         u: 'Formaliseer een wijziging altijd, met motivatie en extra kost. Zo voorkom je scope creep.' },
-      { id: 'd4-18', t: 'open', p: '96–113', q: 'Hoe overtuig je je management om te investeren in een redesign van een bestaande applicatie met een sterker UI/UX-design?',
-        a: ['Driver: waarom nu? Bv. klachten van gebruikers, een nieuwe wet of een concurrent.', 'SWOT: sterktes en zwaktes tegenover kansen en bedreigingen.', 'Baten: kwantitatief (bv. minder tijd per taak) en kwalitatief (bv. tevredenheid, imago).', 'Kosten: initieel, recurrent en verborgen.', 'Risico’s met acties, en een neutrale aanbeveling.'],
-        u: 'Volg de opbouw van een business case. Noem zeker cijfers bij de baten en vergeet de kosten ná het project niet.' },
+      { id: 'd4-18b', t: 'multi', p: '96–113', q: 'Je wilt het management overtuigen om te investeren in een redesign. Wat zet je in je business case?',
+        goed: ['Kwantitatieve en kwalitatieve baten', 'Initiële, recurrente en verborgen kosten', 'Risico’s met acties', 'Een neutrale aanbeveling'], fout: ['De uitgeschreven testscenario’s', 'Het technisch ontwerp'],
+        u: 'Start met de driver en een SWOT, zet dan baten tegenover kosten en sluit af met risico’s en een aanbeveling. Testscenario’s en technisch ontwerp komen pas later.' },
       { id: 'd4-19', t: 'mc', p: '117', q: 'Wie stelt het lastenboek op?',
         a: ['Business analist', 'Projectmanager', 'UX/UI designer', 'Eindgebruiker'],
         u: 'De business analist stelt het op, de eind- of sleutelgebruikers leveren de inhoud. De projectmanager bewaart het overzicht en de haalbaarheid.' },
@@ -340,9 +333,9 @@ const DAGEN = [
       { id: 'd4-27', t: 'mc', p: '123', q: 'Wat klopt over time & material?',
         a: ['Je betaalt de gepresteerde uren en het risico is verdeeld', 'Je betaalt een vaste prijs en het risico ligt bij de leverancier', 'Je betaalt alleen het materiaal en de uren zijn inbegrepen', 'Je betaalt pas als alle testen geslaagd zijn'],
         u: 'Bij time & material betaal je op basis van gepresteerde uren. Klant en leverancier delen het risico.' },
-      { id: 'd4-28', t: 'open', p: '121–125', q: 'Maak een SMART-doelstelling voor een portfolio-website en leg elke letter kort uit.',
-        a: ['Voorbeeld: “Ik zet tegen 30 april een responsive portfolio-website met 5 uitgewerkte projecten online, getest met 5 gebruikers.”', 'Specifiek: responsive portfolio-website, online.', 'Meetbaar: 5 projecten, 5 gebruikers.', 'Aanwijsbaar: ik ben verantwoordelijk.', 'Realistisch: haalbaar naast de lessen.', 'Tijdsgebonden: tegen 30 april.'],
-        u: 'Jouw doelstelling mag anders zijn. Controleer of je een getal, een persoon en een datum hebt.' }
+      { id: 'd4-28b', t: 'mc', p: '121–125', q: '“Ik zet tegen 30 april een portfolio-website met 5 projecten online.” Welk deel maakt dit meetbaar?',
+        a: ['Met 5 projecten', 'Tegen 30 april', 'Ik', 'Een portfolio-website'],
+        u: 'Het getal 5 kun je controleren. “Ik” is aanwijsbaar, “tegen 30 april” is tijdsgebonden en “een portfolio-website online” is specifiek.' }
     ]
   },
   {
@@ -390,9 +383,9 @@ const DAGEN = [
         goed: ['Een goede planning is realistisch', 'Een planning is dynamisch', 'Veranderingen hebben impact op de planning'],
         fout: ['Een planning ligt vast na de kickoff', 'Timing gaat altijd voor op haalbaarheid'],
         u: 'Haalbaarheid is even belangrijk als timing en budget. Volg op, stel vertraging tijdig vast en gebruik een change request procedure.' },
-      { id: 'd5-14', t: 'open', p: '134–135', q: 'Je merkt als UX/UI designer dat je de gevraagde timing niet haalt. Wat doe je?',
-        a: ['Meld het zo vroeg mogelijk aan de projectmanager, niet pas op de deadline.', 'Leg uit waarom en wat de impact is op de taken na jou.', 'Stel oplossingen voor: minder scope, extra hulp of meer tijd.', 'Stel samen prioriteiten: wat is een must have?', 'De planning wordt aangepast, eventueel via een change request.'],
-        u: 'Dit is een mogelijk antwoord. De kern op de slides: een planning is dynamisch en je moet vertraging tijdig vaststellen en erop reageren.' },
+      { id: 'd5-14b', t: 'mc', p: '134–135', q: 'Je merkt als UX/UI designer dat je de gevraagde timing niet haalt. Wat doe je?',
+        a: ['Je meldt het meteen en bespreekt impact en oplossingen', 'Je werkt door en meldt het op de dag van de deadline', 'Je levert minder schermen op zonder dat te zeggen', 'Je vraagt de klant rechtstreeks om extra budget'],
+        u: 'Een planning is dynamisch, dus je kunt bijsturen als je vertraging tijdig vaststelt. Bespreek met de projectmanager: minder scope, extra hulp of meer tijd.' },
       { id: 'd5-15', t: 'mc', p: '137', q: 'Wat is de blueprint?',
         a: ['Een gedetailleerde beschrijving van de afgesproken oplossing', 'Een eerste schets van het idee, voor er een budget is', 'Een werkende versie van de applicatie voor echte gebruikers', 'Een overzicht van alle taken met hun begin- en einddatum'],
         u: 'De blueprint of het analysedocument is de definitieve overeenkomst tussen de (interne) leverancier en de klant.' },
@@ -431,9 +424,9 @@ const DAGEN = [
     nr: 6, titel: 'Blueprint, teamwerk en feedback', hoofdstuk: 'H9 (deel 2) en H13', paginas: '147–188',
     kern: ['De 9 onderdelen van de blueprint', 'Tuckman en Lencioni', 'De 4 G’s'],
     vragen: [
-      { id: 'd6-01', t: 'open', p: '146', q: 'Noem de 9 onderdelen van de blueprint.',
-        a: ['1. Procesbeschrijvingen AS-IS en TO-BE', '2. Functioneel ontwerp', '3. Technisch ontwerp', '4. Security, autorisatie en rollen', '5. Interfaces', '6. Datamigratie', '7. Systeemarchitectuur', '8. Testplan', '9. Assumpties (veronderstellingen)'],
-        u: 'Had je er minder dan 7, kies dan “Nog niet”. Tip: verdeel ze in drie groepjes van drie.' },
+      { id: 'd6-01b', t: 'multi', p: '146', q: 'Welke onderdelen horen bij de 9 onderdelen van de blueprint?',
+        goed: ['Functioneel ontwerp', 'Interfaces', 'Datamigratie', 'Testplan', 'Assumpties'], fout: ['Business case', 'Gantt chart', 'SWOT-analyse'],
+        u: 'De 9 onderdelen: procesbeschrijvingen AS-IS en TO-BE, functioneel ontwerp, technisch ontwerp, security en rollen, interfaces, datamigratie, systeemarchitectuur, testplan en assumpties.' },
       { id: 'd6-02', t: 'mc', p: '147', q: 'Wat is een workflow?',
         a: ['De logische volgorde van activiteiten die actoren uitvoeren', 'De tijd die een team nodig heeft om een taak af te werken', 'De verzameling van alle schermen in een applicatie', 'De lijst van gebruikers met hun toegangsrechten'],
         u: 'Een workflow of werkstroom zegt welke activiteiten bepaalde actoren na elkaar moeten doen.' },
@@ -535,9 +528,9 @@ const DAGEN = [
       { id: 'd6-34', t: 'mc', p: '187', q: 'Welke zin is een waarneming en geen interpretatie?',
         a: ['“Je kwam drie keer na 9 uur binnen”', '“Je vindt dit project niet belangrijk”', '“Je bent slordig met je tijd”', '“Je hebt duidelijk geen zin in dit team”'],
         u: 'Een waarneming kun je zien of horen. De andere zinnen zeggen wat jij ervan denkt.' },
-      { id: 'd6-35', t: 'open', p: '187', q: 'Een teamlid levert zijn ontwerpen twee keer te laat in. Schrijf je feedback met de 4 G’s.',
-        a: ['Gedrag: “Ik zag dat je ontwerpen deze maand twee keer na de deadline kwamen.”', 'Gevolg: “Het effect was dat de developers een dag moesten wachten.”', 'Gevoel: “Ik voelde me daardoor gestrest over onze planning.”', 'Gewenst gedrag: “Ik zou willen voorstellen dat je het een dag vooraf meldt als het niet lukt.”'],
-        u: 'Controleer of je bij gedrag geen oordeel geeft, zoals “je bent altijd te laat”.' }
+      { id: 'd6-35b', t: 'mc', p: '187', q: 'Een teamlid levert zijn ontwerpen twee keer te laat in. Welke feedback volgt de 4 G’s?',
+        a: ['“Ik zag dat je twee keer te laat was, waardoor de developers moesten wachten. Dat gaf me stress. Meld je het voortaan een dag vooraf?”', '“Je bent altijd te laat en dat is heel vervelend voor iedereen. Je moet echt eens leren om beter te plannen, want zo gaat het niet.”', '“Ik heb het gevoel dat je dit project niet belangrijk vindt. Kun je wat meer je best doen, zodat we een goed cijfer halen?”', '“De developers klagen over jou. Ik vind het ook niet leuk, maar misschien kun je er eens met hen over praten?”'],
+        u: 'Gedrag (twee keer te laat), gevolg (wachten), gevoel (stress) en gewenst gedrag (vooraf melden). De andere zinnen bevatten een oordeel, een interpretatie of geen duidelijke waarneming.' }
     ]
   },
   {
@@ -599,9 +592,9 @@ const DAGEN = [
       { id: 'd7-18', t: 'multi', p: '202–203', q: 'Welke strategieën horen bij een opportuniteit?',
         goed: ['Maximaliseren', 'Delen', 'Verhogen', 'Aanvaarden'], fout: ['Vermijden', 'Overdragen'],
         u: 'Opportuniteit: maximaliseren, delen, verhogen, aanvaarden. Bedreiging: vermijden, overdragen, inperken, aanvaarden. Aanvaarden hoort bij allebei.' },
-      { id: 'd7-19', t: 'open', p: '197–205', q: 'De campus PXL (gebouw B en omgeving) wordt gerenoveerd. Bedenk 3 risico’s, schat kans en impact in en kies een strategie.',
-        a: ['Levering van materiaal loopt vertraging op. Kans hoog, impact middel: inperken door vroeg te bestellen.', 'Ernstig ongeval op de werf. Kans laag, impact hoog: overdragen met een verzekering, en inperken met veiligheidsregels.', 'Geluidshinder tijdens examens. Kans hoog, impact hoog: vermijden door dan niet te werken.', 'Opportuniteit: een subsidie voor energiezuinig bouwen. Maximaliseren door tijdig aan te vragen.'],
-        u: 'Dit zijn voorbeelden. Belangrijk is dat je kans en impact apart inschat en je strategie daarbij past.' },
+      { id: 'd7-19b', t: 'mc', p: '197–205', q: 'De campus wordt gerenoveerd. Kans én impact van geluidshinder tijdens de examens zijn groot. Wat past volgens de PIG?',
+        a: ['Vermijden: tijdens de examens niet werken', 'Overdragen: een verzekering afsluiten', 'Zelf dragen: afwachten en niets doen', 'Aanvaarden: het risico alleen noteren'],
+        u: 'Grote kans en groot effect zit in de rode zone, dus je vermijdt het risico. Overdragen past bij een kleine kans met groot effect, zoals een ernstig ongeval op de werf.' },
       { id: 'd7-20', t: 'mc', p: '10', q: 'Herhaling: een festival rolt zijn huisstijl na Hasselt ook uit in Gent, met lokale accenten. Wat is dit?',
         a: ['Een roll-out project', 'Operations', 'Een programma', 'Een tussenproduct'],
         u: 'De basis blijft dezelfde, maar elke stad is een project op zich met eigen accenten.' },
@@ -623,9 +616,9 @@ const DAGEN = [
       { id: 'd7-26', t: 'mc', p: '81–82', q: 'Herhaling: wie kan het meeste detail geven over hoe een taak in de praktijk gebeurt?',
         a: ['De eindgebruiker', 'De process owner', 'De business analist', 'De sponsor'],
         u: 'Eindgebruikers voeren de taken uit. Wat zij doen, verschilt vaak van wat er beschreven staat.' },
-      { id: 'd7-27', t: 'open', p: '36–41', q: 'Herhaling: leg de duivelsdriehoek uit en waarom “snel, goedkoop en topkwaliteit” niet kan.',
-        a: ['De drie zijden zijn tijd, geld en scope. Kwaliteit hangt ervan af.', 'Verander je één zijde, dan bewegen de andere mee.', 'Je kunt er maximaal 2 van de 3 maximaliseren, ten koste van de derde.', 'Bespreek met de opdrachtgever wat het belangrijkst is.'],
-        u: 'De slides noemen het “wishful thinking” als een klant alles tegelijk wil.' }
+      { id: 'd7-27b', t: 'mc', p: '36–41', q: 'Herhaling: waarom kan “snel, goedkoop en topkwaliteit” niet samen?',
+        a: ['Je kunt er maar 2 van de 3 maximaliseren, ten koste van de derde', 'Goedkope projecten hebben altijd een scope die te klein is', 'Tijd en geld hebben geen invloed op de kwaliteit van het resultaat', 'De kwaliteit hangt alleen af van de ervaring van het team'],
+        u: 'Verander je één zijde van de duivelsdriehoek, dan bewegen de andere mee. De slides noemen alles tegelijk willen “wishful thinking”.' }
     ]
   },
   { nr: 8, titel: 'Je fouten oefenen', hoofdstuk: 'Alles', paginas: '1–205', kern: [], vragen: [] }
